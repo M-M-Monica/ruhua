@@ -1,0 +1,8 @@
+node_modules
+dist
+*.local
+.env.production
+.DS_Store
+# 正式素材体积大，放对象存储，不进仓库
+public/media/scenes
+public/media/audio

@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "dimensions": [
+    { "id": "world", "label": "世界", "options": [
+      { "value": "journey", "label": "旅途" }, { "value": "chinese", "label": "中式" },
+      { "value": "western", "label": "西幻" }, { "value": "daily", "label": "日常" } ] },
+    { "id": "light", "label": "光线", "options": [
+      { "value": "dawn", "label": "晨光" }, { "value": "day", "label": "日光" },
+      { "value": "dusk", "label": "暮光" }, { "value": "night", "label": "夜色" } ] },
+    { "id": "weather", "label": "天气", "options": [
+      { "value": "clear", "label": "晴" }, { "value": "cloudy", "label": "多云" },
+      { "value": "rain", "label": "雨" }, { "value": "snow", "label": "雪" }, { "value": "fog", "label": "雾" } ] },
+    { "id": "motion", "label": "动态", "options": [
+      { "value": "moving", "label": "行进中" }, { "value": "still", "label": "静止" } ] }
+  ],
+  "scenes": [
+    { "id": "train_dawn", "title": "启程·晨站", "description": "清晨车厢，窗外站台缓缓后退。",
+      "tags": { "world": "journey", "light": "dawn", "weather": "clear", "motion": "moving" },
+      "poster": "media/placeholder/snow-pavilion.png", "dominantColor": "#6b5a48",
+      "audio": ["train_running"], "unlock": { "routeId": "night_train", "nodeId": "n1" } },
+    { "id": "train_field", "title": "原野", "description": "车窗外的麦田与风车一直延伸到天边。",
+      "tags": { "world": "journey", "light": "day", "weather": "cloudy", "motion": "moving" },
+      "poster": "media/placeholder/snow-pavilion.png", "dominantColor": "#5d6a4a",
+      "audio": ["train_running", "wind"], "unlock": { "routeId": "night_train", "nodeId": "n2" } },
+    { "id": "train_signal", "title": "岔路口", "description": "黄昏，列车停在信号灯前等待。",
+      "tags": { "world": "journey", "light": "dusk", "weather": "clear", "motion": "still" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#5a3a4a",
+      "audio": ["train_idle", "insects"], "unlock": { "routeId": "night_train", "nodeId": "n3" } },
+    { "id": "train_snow", "title": "雪原车窗", "description": "雪落在车窗上，很快又被风吹走。",
+      "tags": { "world": "journey", "light": "night", "weather": "snow", "motion": "moving" },
+      "poster": "media/placeholder/snow-pavilion.png", "dominantColor": "#2a3346",
+      "audio": ["train_running", "snow_wind"], "unlock": { "routeId": "night_train", "nodeId": "n4n" } },
+    { "id": "train_aurora", "title": "极光终点站", "description": "雪地小站，天空亮起极光。",
+      "tags": { "world": "journey", "light": "night", "weather": "clear", "motion": "still" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#1f3a40",
+      "audio": ["snow_wind"], "unlock": { "routeId": "night_train", "nodeId": "n5n" } },
+    { "id": "train_sea", "title": "海上铁路", "description": "铁轨贴着海面延伸，列车像在海上行驶。",
+      "tags": { "world": "journey", "light": "dusk", "weather": "clear", "motion": "moving" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#6a4a52",
+      "audio": ["train_running", "sea_waves"], "unlock": { "routeId": "night_train", "nodeId": "n4s" } },
+    { "id": "train_lighthouse", "title": "灯塔小站", "description": "小站只有一盏灯，和一片海。",
+      "tags": { "world": "journey", "light": "night", "weather": "rain", "motion": "still" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#263444",
+      "audio": ["sea_waves", "rain_light"], "unlock": { "routeId": "night_train", "nodeId": "n5s" } },
+
+    { "id": "palace_fountain", "title": "宫廷喷泉夜宴", "description": "月夜白石露台，喷泉与远处的湖。",
+      "tags": { "world": "western", "light": "night", "weather": "clear", "motion": "still" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#3a2f5a",
+      "audio": ["fountain", "wind"] },
+    { "id": "snow_pavilion", "title": "雪庭汤泉", "description": "雪中亭台望向温泉湖，红梅与远山。",
+      "tags": { "world": "chinese", "light": "day", "weather": "snow", "motion": "still" },
+      "poster": "media/placeholder/snow-pavilion.png", "dominantColor": "#5a6470",
+      "audio": ["fountain", "fire"] },
+    { "id": "sea_window", "title": "海边的窗", "description": "白天的海边小屋，窗外是慢慢涌来的浪。",
+      "tags": { "world": "daily", "light": "day", "weather": "clear", "motion": "still" },
+      "poster": "media/placeholder/snow-pavilion.png", "dominantColor": "#4a6a7a",
+      "audio": ["sea_waves"] },
+    { "id": "rain_library", "title": "雨夜书阁", "description": "高窗外下着雨，书架间亮着暖灯。",
+      "tags": { "world": "western", "light": "night", "weather": "rain", "motion": "still" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#3a2a2a",
+      "audio": ["rain_light", "fire"] },
+    { "id": "cloud_mountain", "title": "云海山门", "description": "清晨的石阶隐在云雾里。",
+      "tags": { "world": "chinese", "light": "dawn", "weather": "fog", "motion": "still" },
+      "poster": "media/placeholder/snow-pavilion.png", "dominantColor": "#6a7078",
+      "audio": ["wind", "pink_noise"] },
+    { "id": "night_bus", "title": "雨夜巴士", "description": "末班车穿过城市，雨水划过车窗。",
+      "tags": { "world": "journey", "light": "night", "weather": "rain", "motion": "moving" },
+      "poster": "media/placeholder/night-fountain.png", "dominantColor": "#2a2a40",
+      "audio": ["rain_light", "brown_noise"] }
+  ],
+  "sounds": [
+    { "id": "train_running", "title": "列车行进", "synth": "brown" },
+    { "id": "train_idle", "title": "列车怠速", "synth": "brown" },
+    { "id": "wind", "title": "风", "synth": "pink" },
+    { "id": "snow_wind", "title": "雪夜风", "synth": "pink" },
+    { "id": "sea_waves", "title": "海浪", "synth": "brown" },
+    { "id": "rain_light", "title": "细雨", "synth": "pink" },
+    { "id": "fountain", "title": "喷泉流水", "synth": "pink" },
+    { "id": "insects", "title": "虫鸣", "synth": "white" },
+    { "id": "fire", "title": "炉火", "synth": "brown" },
+    { "id": "pink_noise", "title": "粉红噪音", "synth": "pink" },
+    { "id": "brown_noise", "title": "棕噪音", "synth": "brown" }
+  ],
+  "routes": [
+    {
+      "id": "night_train",
+      "title": "夜行列车",
+      "chapterTitle": "第一章 · 出发",
+      "startNodeId": "n1",
+      "levelNames": ["见习旅人", "旅人", "远行者", "漫游者", "引路人"],
+      "unitLabel": "里程",
+      "nodes": {
+        "n1": { "id": "n1", "no": "1", "title": "启程·晨站", "sceneId": "train_dawn", "audio": ["train_running"],
+          "enterText": "车票上没有写终点，只写了“出发”。", "completeText": "第一站到了，你比想象中走得更远。",
+          "minMinutes": 15, "next": "n2" },
+        "n2": { "id": "n2", "no": "2", "title": "原野", "sceneId": "train_field", "audio": ["train_running", "wind"],
+          "enterText": "窗外的田野一直延伸到天边。", "completeText": "原野过去了，前面是岔路。",
+          "minMinutes": 15, "next": "n3" },
+        "n3": { "id": "n3", "no": "3", "title": "岔路口", "sceneId": "train_signal", "audio": ["train_idle", "insects"],
+          "enterText": "信号灯在暮色里亮起，列车停下等待。", "completeText": "北上去看雪，还是南下去看海？",
+          "minMinutes": 15,
+          "choice": {
+            "prompt": "北上去看雪，还是南下去看海？",
+            "options": [
+              { "label": "北上 · 雪国", "desc": "雪落在车窗上，很快又被风吹走。", "to": "n4n", "previewSceneId": "train_snow" },
+              { "label": "南下 · 海岸", "desc": "列车像在海面上行驶，远处的灯塔亮了。", "to": "n4s", "previewSceneId": "train_sea" }
+            ]
+          } },
+        "n4n": { "id": "n4n", "no": "4N", "title": "雪原", "sceneId": "train_snow", "audio": ["train_running", "snow_wind"],
+          "enterText": "雪落在车窗上，很快又被风吹走。", "completeText": "雪原深处，有光在等你。",
+          "minMinutes": 15, "next": "n5n" },
+        "n5n": { "id": "n5n", "no": "5N", "title": "极光终点站", "sceneId": "train_aurora", "audio": ["snow_wind"],
+          "enterText": "列车停在世界的尽头，天空亮了。", "completeText": "第一章 · 北境之旅完成。",
+          "minMinutes": 15, "badge": "极光" },
+        "n4s": { "id": "n4s", "no": "4S", "title": "海上铁路", "sceneId": "train_sea", "audio": ["train_running", "sea_waves"],
+          "enterText": "列车像在海面上行驶。", "completeText": "远处的灯塔亮了。",
+          "minMinutes": 15, "next": "n5s" },
+        "n5s": { "id": "n5s", "no": "5S", "title": "灯塔小站", "sceneId": "train_lighthouse", "audio": ["sea_waves", "rain_light"],
+          "enterText": "小站只有一盏灯，和一片海。", "completeText": "第一章 · 南境之旅完成。",
+          "minMinutes": 15, "badge": "灯塔" }
+      }
+    }
+  ],
+  "realms": [
+    { "id": "lianqi", "title": "练气", "minMinutes": 0 },
+    { "id": "zhuji", "title": "筑基", "minMinutes": 300 },
+    { "id": "jindan", "title": "金丹", "minMinutes": 1200 },
+    { "id": "yuanying", "title": "元婴", "minMinutes": 3000 },
+    { "id": "huashen", "title": "化神", "minMinutes": 6000 }
+  ]
+}
